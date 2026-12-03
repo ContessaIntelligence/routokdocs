@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用户使用手册</title>
+<meta name="description" content="从开通 RouTok、添加 API Key、配置模型到开始创作的完整操作说明">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f7f8fa;
+    --bg-code: #f4f5f7;
+    --border: #e5e7eb;
+    --border-strong: #d1d5db;
+    --text: #1f2329;
+    --text-soft: #5b6470;
+    --text-mute: #8a939f;
+    --brand: #2f6bff;
+    --brand-soft: #eef3ff;
+    --brand-dark: #1d4ed8;
+    --warn-bg: #fff8eb;
+    --warn-border: #f5c66b;
+    --radius: 10px;
+    --content-width: 780px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, "Courier New", monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--text);
+    background: var(--bg);
+    font-size: 16px;
+    line-height: 1.78;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 24px;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar .logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--brand), #7aa2ff);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.5px;
+    flex: none;
+  }
+  .topbar .title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+  .topbar .spacer { flex: 1; }
+  .topbar .badge {
+    font-size: 12px;
+    color: var(--text-soft);
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  /* ---------- Layout ---------- */
+  .layout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 48px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 40px 24px 96px;
+  }
+
+  /* ---------- Sidebar ---------- */
+  .sidebar {
+    position: sticky;
+    top: 92px;
+    align-self: start;
+    max-height: calc(100vh - 116px);
+    overflow-y: auto;
+    padding-right: 8px;
+  }
+  .sidebar h2 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-mute);
+    margin: 0 0 12px 12px;
+  }
+  .toc { list-style: none; margin: 0; padding: 0; }
+  .toc li { margin: 0; }
+  .toc a {
+    display: block;
+    padding: 7px 12px;
+    margin: 1px 0;
+    font-size: 14px;
+    color: var(--text-soft);
+    text-decoration: none;
+    border-radius: 8px;
+    border-left: 2px solid transparent;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .toc a:hover { background: var(--bg-soft); color: var(--text); }
+  .toc a.active {
+    color: var(--brand-dark);
+    background: var(--brand-soft);
+    border-left-color: var(--brand);
+    font-weight: 500;
+  }
+
+  /* ---------- Article ---------- */
+  article { max-width: var(--content-width); }
+  article > :first-child { margin-top: 0; }
+
+  .doc-title {
+    font-size: 34px;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+  }
+  .lede {
+    font-size: 18px;
+    color: var(--text-soft);
+    margin: 0 0 28px;
+  }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    margin: 52px 0 16px;
+    padding-top: 8px;
+    line-height: 1.35;
+  }
+  h2::before {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--brand), #9bb8ff);
+    margin-bottom: 16px;
+  }
+  h3 {
+    font-size: 18px;
+    font-weight: 650;
+    margin: 32px 0 12px;
+    line-height: 1.4;
+  }
+
+  p { margin: 0 0 16px; }
+
+  a { color: var(--brand); text-decoration: none; border-bottom: 1px solid rgba(47,107,255,0.28); }
+  a:hover { color: var(--brand-dark); border-bottom-color: var(--brand-dark); }
+
+  strong { font-weight: 650; color: #111418; }
+
+  ul, ol { margin: 0 0 18px; padding-left: 24px; }
+  li { margin: 7px 0; }
+  li > ul, li > ol { margin: 7px 0 7px; }
+  ul li::marker { color: var(--text-mute); }
+  ol li::marker { color: var(--text-mute); font-variant-numeric: tabular-nums; }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    background: var(--bg-code);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1.5px 6px;
+    color: #b4326b;
+    white-space: nowrap;
+  }
+
+  /* ---------- Table ---------- */
+  .table-wrap {
+    margin: 20px 0 24px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    min-width: 420px;
+  }
+  thead th {
+    text-align: left;
+    font-weight: 600;
+    background: var(--bg-soft);
+    color: var(--text);
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-soft);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: #fafbfc; }
+  tbody td:first-child { color: var(--text); font-weight: 550; white-space: nowrap; }
+
+  /* ---------- Callout ---------- */
+  .callout {
+    display: flex;
+    gap: 12px;
+    margin: 22px 0;
+    padding: 14px 16px;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-left-width: 3px;
+    border-radius: var(--radius);
+    font-size: 15px;
+    color: #6b4e12;
+  }
+  .callout .ico { flex: none; font-size: 16px; line-height: 1.6; }
+  .callout p { margin: 0; }
+  .callout p + p { margin-top: 8px; }
+
+  /* ---------- Cards for steps ---------- */
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 24px;
+  }
+  .steps > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 42px;
+    margin: 0 0 14px;
+  }
+  .steps > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+    font-size: 13px;
+    font-weight: 650;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 48px 0;
+  }
+
+  /* ---------- Footer ---------- */
+  .doc-footer {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--text-mute);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  /* ---------- Back to top ---------- */
+  .to-top {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text-soft);
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(16, 24, 40, 0.08);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+  .to-top:hover { color: var(--brand); border-color: var(--brand); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; gap: 0; padding: 28px 20px 72px; }
+    .sidebar {
+      position: static;
+      max-height: none;
+      overflow: visible;
+      margin-bottom: 32px;
+      padding: 16px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .sidebar h2 { margin-left: 0; }
+    .toc { display: flex; flex-wrap: wrap; gap: 6px; }
+    .toc a { border-left: none; border: 1px solid var(--border); background: #fff; padding: 5px 11px; font-size: 13px; }
+    .toc a.active { border-color: var(--brand); }
+    .doc-title { font-size: 28px; }
+    h2 { font-size: 21px; }
+  }
+
+  @media print {
+    .topbar, .sidebar, .to-top { display: none; }
+    .layout { display: block; max-width: none; padding: 0; }
+    article { max-width: none; }
+    a { color: inherit; border-bottom: none; }
+    h2 { page-break-after: avoid; }
+    table, .callout { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="logo">∞</span>
+  <span class="title">无限画布 · 使用手册</span>
+  <span class="spacer"></span>
+  <span class="badge">v1.0</span>
+</header>
+
+<div class="layout">
+
+  <!-- ================= Sidebar TOC ================= -->
+  <aside class="sidebar">
+    <h2>目录</h2>
+    <nav>
+      <ul class="toc">
+        <li><a href="#intro">快速开始</a></li>
+        <li><a href="#s1">一、获取 RouTok API Key</a></li>
+        <li><a href="#s2">二、添加并保存 API Key</a></li>
+        <li><a href="#s3">三、拉取并添加模型</a></li>
+        <li><a href="#s4">四、设置默认模型</a></li>
+        <li><a href="#s5">五、使用创作页</a></li>
+        <li><a href="#s6">六、使用画布</a></li>
+        <li><a href="#s7">七、常见问题</a></li>
+        <li><a href="#s8">八、使用建议</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ================= Article ================= -->
+  <article>
+
+    <h1 class="doc-title" id="intro">用户使用手册</h1>
+    <p class="lede">从开通 RouTok、添加 API Key、配置模型到开始创作的完整操作说明</p>
+
+    <p>本手册面向第一次使用无限画布的客户。完成以下三个步骤后即可开始使用：</p>
+    <ol class="steps">
+      <li>在 RouTok 获取 API Key。</li>
+      <li>在无限画布中保存 Key、拉取模型并设置模型用途。</li>
+      <li>进入「创作」或「画布」开始生成内容。</li>
+    </ol>
+
+    <hr>
+
+    <h2 id="s1">一、获取 RouTok API Key</h2>
+    <p>页面右上角提供两个相关入口：</p>
+    <ul>
+      <li><strong>Key</strong>：打开 <a href="https://api.routok.com/keys" target="_blank" rel="noopener">RouTok Key 管理页</a>，用于创建、查看和管理 API Key。</li>
+      <li><strong>开通充值</strong>：打开 <a href="https://yjp0smlukygx.jp.larksuite.com/share/base/form/shrjpksbiqoPKq8Mqp7vJxVlafR" target="_blank" rel="noopener">RouTok 开通表单</a>，用于开通服务或充值。</li>
+    </ul>
+    <p>如果尚未开通 RouTok，也可以进入「配置 → 渠道」，点击服务地址旁的「开通RouTok」。</p>
+
+    <div class="callout">
+      <span class="ico">⚠️</span>
+      <p>在 Key 管理页创建 Key 后，请立即复制并妥善保存。不要把 Key 发送给其他人，也不要在截图、聊天记录或公开文档中展示完整 Key。</p>
+    </div>
+
+    <h2 id="s2">二、添加并保存 API Key</h2>
+    <ol class="steps">
+      <li>打开无限画布，点击页面右上角的「配置」。</li>
+      <li>在设置窗口左侧选择「渠道」。</li>
+      <li>选择默认渠道。服务地址已固定为 <code>https://api.routok.com</code>，无需修改。</li>
+      <li>将 RouTok API Key 粘贴到「API Key」输入框。</li>
+      <li>输入后状态会显示「未保存」，点击输入框右侧的「保存」。</li>
+      <li>等待状态变为「已保存」，再继续配置模型。</li>
+    </ol>
+    <p>点击「拉取模型列表」时，系统也会先保存当前输入的 Key。如果保存失败，输入内容会保留，请检查网络后重新点击「保存」。</p>
+
+    <h3>更换或清除 Key</h3>
+    <ul>
+      <li>更换 Key：输入新 Key，然后点击「保存」。</li>
+      <li>清除 Key：清空输入框，然后点击「保存」。</li>
+      <li>CLI 本地版会隐藏已经保存的 Key 原文，只显示「已保存」状态，这是正常的安全设计。</li>
+    </ul>
+
+    <h2 id="s3">三、拉取并添加模型</h2>
+    <ol class="steps">
+      <li>确认 API Key 状态为「已保存」。</li>
+      <li>「列表格式」保持默认的 <code>/v1/models</code>。</li>
+      <li>点击「拉取模型列表」。</li>
+      <li>如果弹出「选择模型」窗口，可通过搜索找到需要的模型，勾选后点击「添加所选模型」。</li>
+      <li>添加完成后，模型会显示在当前 Key 分组中。</li>
+    </ol>
+    <p>建议先添加实际要使用的模型，避免模型下拉列表过长。至少需要添加一种生成模型；如果要使用 Agent、文本改写或画布助手，还需要添加文本模型。</p>
+
+    <h3>模型用途</h3>
+    <p>每个模型右侧可以设置用途：</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>用途</th><th>使用位置</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>生图</td><td>图片创作、图片节点、Agent 生图</td></tr>
+          <tr><td>视频</td><td>视频创作、视频节点、Agent 视频生成</td></tr>
+          <tr><td>文本</td><td>Agent 模式、文本节点、画布助手</td></tr>
+          <tr><td>音频</td><td>音频创作、音频节点</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>请按模型的实际能力选择用途。如果用途设置错误，该模型不会出现在对应的模型下拉框中，调用时也可能失败。</p>
+
+    <h3>调用方式</h3>
+    <p>系统会根据模型名称和用途预选调用方式。模型行中如果出现「选择调用方式」或警告图标，请点击该项，并选择与模型接口匹配的内置调用方式。</p>
+    <p>RouTok 常用模型通常使用 OpenAI 兼容调用方式。只有在模型说明明确要求其他协议时，才选择 Gemini、Grok 或其他调用方式。</p>
+
+    <h2 id="s4">四、设置默认模型</h2>
+    <p>模型添加完成后：</p>
+    <ol class="steps">
+      <li>在设置窗口左侧选择「偏好设置」。</li>
+      <li>在「默认模型」中按需选择：
+        <ul>
+          <li>默认生图模型</li>
+          <li>默认视频模型</li>
+          <li>默认文本模型</li>
+          <li>默认音频模型</li>
+        </ul>
+      </li>
+      <li>关闭设置窗口。配置会自动保存。</li>
+    </ol>
+    <p>只使用某一种能力时，只需配置对应的默认模型。例如只生成图片，可以先只设置默认生图模型；使用 Agent 时必须设置默认文本模型。</p>
+    <p>「偏好设置」中还可以调整创作页和画布显示的生成参数、画布默认生图张数、选中自动居中和系统提示词。</p>
+
+    <h2 id="s5">五、使用创作页</h2>
+    <p>「创作」适合直接输入需求并生成结果，是最简单的使用方式。</p>
+    <ol class="steps">
+      <li>从左侧导航进入「创作」，或在首页选择「创作」。</li>
+      <li>在输入框下方选择创作类型：
+        <ul>
+          <li>Agent 模式</li>
+          <li>图片创作</li>
+          <li>视频创作</li>
+          <li>音频创作</li>
+        </ul>
+      </li>
+      <li>选择要使用的模型。</li>
+      <li>图片、视频或音频创作可打开「生成参数」，设置比例、清晰度、数量、时长或声音等参数。</li>
+      <li>输入需求。图片和视频创作可以粘贴、上传或通过「我的资产」添加参考图。</li>
+      <li>点击右侧发送按钮开始生成。</li>
+    </ol>
+
+    <h3>Agent 模式</h3>
+    <p>Agent 模式适合用自然语言描述一个完整任务，例如“为咖啡品牌设计三张不同风格的主视觉”。Agent 会先给出生成卡片，确认卡片中的提示词、模型和参数后再执行生成。</p>
+
+    <h3>图片创作</h3>
+    <p>描述主体、风格、构图、光线和用途。需要参考图时，可以直接粘贴图片、添加本地图片，或输入 <code>@</code> 引用已添加的参考图。</p>
+
+    <h3>视频创作</h3>
+    <p>描述主体动作、镜头运动、场景氛围和画面风格，并根据模型能力设置时长、比例、清晰度及参考图。</p>
+
+    <h3>音频创作</h3>
+    <p>输入要朗读或生成的内容，并选择声音、格式和语速。音频模型必须在渠道设置中标记为「音频」用途。</p>
+    <p>生成结果会保留在当前创作记录中。图片、视频和音频结果可以预览、下载或加入「我的资产」。</p>
+
+    <h2 id="s6">六、使用画布</h2>
+    <p>「画布」适合把提示词、参考素材和生成结果组织成可重复编辑的工作流。</p>
+    <ol class="steps">
+      <li>从左侧导航进入「画布」。</li>
+      <li>点击「新建画布」。</li>
+      <li>使用画布底部工具栏添加文本、图片、视频、音频或组节点。</li>
+      <li>在节点中输入内容、选择模型和参数，然后点击「生成」。</li>
+      <li>将文本或素材节点连接到生成节点，可把它们作为提示词或参考素材。</li>
+    </ol>
+
+    <h3>推荐的图片工作流</h3>
+    <ol class="steps">
+      <li>新建文本节点，写下图片创意。</li>
+      <li>使用文本模型优化提示词。</li>
+      <li>点击文本节点工具栏中的「生图」。</li>
+      <li>在自动创建的图片节点中选择模型、比例、分辨率和数量。</li>
+      <li>点击「生成」，结果会显示在图片节点中。</li>
+    </ol>
+    <p>画布支持拖动、缩放、节点连线、分组、撤销和重做。更多操作见<a href="/docs/canvas/canvas-node-manual">画布节点操作手册</a>和<a href="/docs/canvas/canvas-shortcuts">画布快捷键</a>。</p>
+
+    <h2 id="s7">七、常见问题</h2>
+
+    <h3>保存 Key 后输入框变空</h3>
+    <p>如果状态显示「已保存」，说明 Key 已保存。CLI 本地版不会把 Key 原文重新返回页面，因此输入框可能为空；需要更换 Key 时直接输入新 Key 并保存即可。</p>
+
+    <h3>拉取不到模型</h3>
+    <p>依次检查：</p>
+    <ol class="steps">
+      <li>Key 状态是否为「已保存」。</li>
+      <li>Key 是否有效，RouTok 账户是否已经开通并有可用额度。</li>
+      <li>列表格式是否为 <code>/v1/models</code>。</li>
+      <li>当前网络是否可以访问 <code>https://api.routok.com</code>。</li>
+    </ol>
+
+    <h3>模型没有出现在创作页</h3>
+    <p>确认模型已经添加到当前分组，并设置了正确用途。然后进入「偏好设置」选择对应的默认模型。</p>
+
+    <h3>提示“暂时无法生成”</h3>
+    <p>根据设置窗口顶部的提示检查当前模型是否缺少 Key、用途或调用方式。如果模型行显示警告，请重新选择正确的调用方式。</p>
+
+    <h3>纯 Web 版更换浏览器后看不到配置或作品</h3>
+    <p>纯 Web 版的 API Key、作品、素材和生成记录保存在当前浏览器。清除浏览器网站数据或更换浏览器、设备后，这些内容不会自动出现。需要备份配置时，可以使用设置窗口左下角的「导出」；导出的配置包含密钥，请妥善保管。</p>
+
+    <h2 id="s8">八、使用建议</h2>
+    <ul>
+      <li>先用一个 Key、一个生图模型和一个文本模型完成首次配置，再按需添加视频或音频模型。</li>
+      <li>不要添加大量暂时不用的模型，以便在创作和画布中快速选择。</li>
+      <li>生成失败时先查看服务返回的错误，再检查余额、模型用途、调用方式和参数是否匹配。</li>
+      <li>定期备份重要画布和配置文件，配置文件包含密钥，不要上传到公共网盘或代码仓库。</li>
+    </ul>
+
+  </article>
+</div>
+
+<footer class="doc-footer">无限画布 · 用户使用手册 · 本页内容与源文档保持同步</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部" title="回到顶部">↑</button>
+
+<script>
+  // TOC 高亮（滚动位置跟踪）
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+    var targets = links
+      .map(function (a) {
+        var id = a.getAttribute('href').slice(1);
+        var el = document.getElementById(id);
+        return el ? { link: a, el: el } : null;
+      })
+      .filter(Boolean);
+
+    function onScroll() {
+      var pos = window.scrollY + 110;
+      var current = targets[0];
+      targets.forEach(function (t) {
+        if (t.el.offsetTop <= pos) current = t;
+      });
+      links.forEach(function (a) { a.classList.remove('active'); });
+      if (current) current.link.classList.add('active');
+    }
+
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(function () { onScroll(); ticking = false; });
+      }
+    }, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+  })();
+
+  // 回到顶部
+  (function () {
+    var btn = document.getElementById('toTop');
+    window.addEventListener('scroll', function () {
+      btn.classList.toggle('show', window.scrollY > 480);
+    }, { passive: true });
+    btn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+</script>
+</body>
+</html>
